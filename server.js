@@ -110,4 +110,4 @@ app.delete('/api/:type/:id',admin,(q,r)=>{
   db[type]=db[type].filter(v=>v.id!==i);save();r.json({ok:true});
 });
 app.use((e,q,r,n)=>{console.error(e);r.status(400).json({error:e.message})});
-app.listen(PORT,()=>console.log('DSM en ligne : '+BASE_URL));
+app.listen(PORT,'0.0.0.0',()=>console.log('DSM en ligne sur le port '+PORT));
