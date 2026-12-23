@@ -1,0 +1,28 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSM Drop</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="bg"></canvas>
+<nav><b>DSM</b><a href="#drops">Drops</a><a href="#offre">Nos offres</a><a href="#forum">Forum</a><a href="#avis">Avis</a><a href="#support">Support</a><span id="account"></span></nav>
+<main>
+<header><h1>DSM Drop</h1><p>Les fichiers de la communauté. Connecte-toi avec Discord pour télécharger.</p><div id="join"></div></header>
+<section id="drops"><h2>Drops</h2><div id="filters"></div><div id="files" class="grid"></div></section>
+<section id="offre"><h2>Ce qu’on propose</h2><div id="services" class="grid"></div></section>
+<section id="forum"><h2>Forum</h2><button type="button" class="ghost" id="refresh">Actualiser</button><div id="forums"></div></section>
+<section id="avis"><h2>Avis clients</h2><div id="reviews" class="grid"></div>
+<form data-api="reviews" id="reviewForm"><select name="stars"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select><textarea name="text" placeholder="Ton avis" required maxlength="500"></textarea><button>Publier mon avis</button></form></section>
+<section id="support"><h2>Contact et support</h2><div id="socials"></div></section>
+<section id="admin" hidden><h2>Panneau admin</h2>
+<form data-api="files" data-multipart><h3>Ajouter un fichier</h3><input name="title" placeholder="Titre" required><textarea name="description" placeholder="Description"></textarea><select name="category" id="catSelect"></select><label>Fichier<input type="file" name="file" required></label><label>Photo<input type="file" name="image" accept="image/*"></label><label>Vidéo (mp4, webm)<input type="file" name="video" accept="video/mp4,video/webm"></label><button>Enregistrer le fichier</button><button type="reset" class="ghost">Annuler</button></form>
+<form data-api="settings" id="settings"><h3>Réglages du site</h3><input name="title" placeholder="Titre du site"><textarea name="subtitle" placeholder="Texte d’accueil"></textarea><input name="webhook" type="password" placeholder="URL du webhook Discord" autocomplete="off"><small id="hook"></small><br><button>Enregistrer</button><button type="button" class="ghost" id="noHook">Retirer le webhook</button></form>
+<form data-api="forums"><h3>Catégories du forum</h3><input name="name" placeholder="Nom" required><textarea name="text" placeholder="Description"></textarea><select name="place"><option value="bottom">Ajouter en bas</option><option value="top">Ajouter en haut</option></select><button>Créer</button></form>
+<form data-api="roles" data-owner><h3>Créer un rôle</h3><input name="name" placeholder="Nom du rôle" required><input name="color" type="color" value="#7c6cff"><button>Créer</button><div id="roleList"></div></form>
+<form data-api="userroles" data-owner><h3>Donner un rôle</h3><input name="uid" placeholder="ID Discord" required><select name="role" id="roleSelect"></select><button>Appliquer</button><div id="userRoleList"></div></form>
+<form data-api="categories"><h3>Catégories</h3><input name="name" placeholder="Nom" required><button>Créer</button><div id="catList"></div></form>
+<form data-api="services"><h3>Offres</h3><input name="name" placeholder="Nom" required><textarea name="text" placeholder="Détail"></textarea><button>Ajouter</button></form>
+<form data-api="socials"><h3>Réseaux sociaux</h3><input name="name" placeholder="TikTok, YouTube…" required><input name="url" placeholder="https://" required><button>Ajouter</button></form>
+<form data-api="invite"><h3>Serveur Discord</h3><input name="url" placeholder="https://discord.gg/…" required><button>Enregistrer</button></form>
+<form data-api="admins" id="adminForm"><h3>Admins</h3><input name="uid" placeholder="ID Discord" required><button>Ajouter l’admin</button><div id="adminList"></div></form>
+</section></main>
+<footer>En te connectant avec Discord, ton pseudo et ton ID sont transmis à l’équipe DSM.</footer>
+<script src="app.js"></script></body></html>

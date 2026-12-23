@@ -1,0 +1,21 @@
+:root{color-scheme:dark;--v:#7c6cff;--c:#4de8ff;--l:#ffffff1f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}body{margin:0;background:#000;color:#eef;font:16px/1.6 Manrope,sans-serif}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+nav{position:sticky;top:0;display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:12px 5%;background:#000c;backdrop-filter:blur(8px);z-index:2}
+a{color:var(--c);text-decoration:none}nav b,h1,h2{font-family:Unbounded,sans-serif}#account{margin-left:auto}
+main{max-width:1100px;margin:auto;padding:0 20px}section{padding:50px 0;scroll-margin-top:60px}
+header{min-height:65vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+h1{font-size:clamp(3rem,12vw,8rem);line-height:1;margin:0;background:linear-gradient(90deg,var(--v),var(--c),var(--v));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:s 6s linear infinite}
+@keyframes s{to{background-position:200%}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+article,form{background:#08080fdd;border:1px solid var(--l);border-radius:14px;padding:18px;overflow-wrap:anywhere}
+article img,article video{width:100%;border-radius:8px}
+button,.btn{display:inline-flex;align-items:center;gap:8px;background:var(--v);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:700 15px Manrope,sans-serif;cursor:pointer;margin:4px}
+.btn img{width:22px}.ghost{background:#ffffff14}
+input,textarea,select{width:100%;margin:6px 0;padding:10px;background:#000;color:#fff;border:1px solid var(--l);border-radius:8px;font:inherit}
+form{margin-top:20px}
+@media(prefers-reduced-motion:reduce){h1{animation:none}}
+footer{padding:30px 0;opacity:.6;font-size:13px}
+.badge{border:1px solid;border-radius:99px;padding:0 8px;font-size:12px;font-weight:700}
+#forums>article{margin:18px 0}details{border-top:1px solid var(--l);padding:10px 0}summary{cursor:pointer;font-weight:700}p{white-space:pre-wrap}details article{margin:8px 0}
